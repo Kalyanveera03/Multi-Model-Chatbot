@@ -1,0 +1,61 @@
+
+Multi-Model Chatbot – High-Level Flow
+=====================================
+
+[Start]
+   |
+   v
+[Load .env via python-dotenv]
+   |
+   v
+[Init Streamlit UI]
+   |
+   v
+[Sidebar: Temperature slider + Clear Chat]
+   |
+   v
+[Provider selectbox]
+   |-- OpenAI
+   |-- Gemini
+   |-- Groq
+   '-- Ollama (gemma:2b)
+   |
+   v
+[Model selectbox filtered by Provider]
+   |
+   v
+[Ensure per-(Provider::Model) conversation history in session_state]
+   |
+   v
+[User enters message in chat_input]
+   |
+   v
+[Append user message to history]
+   |
+   v
+[Build Model Object]
+   |-- if OpenAI:   ChatOpenAI(api_key from .env)
+   |-- if Gemini:   ChatGoogleGenerativeAI(api_key from .env)
+   |-- if Groq:     ChatGroq(api_key from .env)
+   '-- if Ollama:   ChatOllama(base_url from .env, model="gemma:2b",
+                               model_kwargs={num_ctx=512, num_predict=256, num_batch=1})
+   |
+   v
+[Invoke model with (system + history) messages]
+   |
+   v
+[Render assistant reply]
+   |
+   v
+[Append assistant reply to history]
+   |
+   v
+[Loop back to chat_input for next turn]
+   |
+   v
+[Clear Chat?] --yes--> [Reset history for current Provider::Model] --> back to UI
+       |
+       no
+       |
+       v
+[End/Exit]

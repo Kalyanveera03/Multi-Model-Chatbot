@@ -1,0 +1,13 @@
+# ==== API KEYS ====
+OPENAI_API_KEY=your_api_key
+GEMINI_API_KEY=your_api_key
+GOOGLE_API_KEY=        # optional; same as GEMINI_API_KEY if you like
+GROQ_API_KEY=your_api_key
+
+# ==== LOCAL OLLAMA ====
+# Ollama runs locally by default
+OLLAMA_HOST=http://localhost:11434
+
+
+# ==== APP SETTINGS (optional) ====
+# TEMPERATURE=0.2
